@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuackSecure — Sticker Packs</title>
+<style>
+  :root { --bg: #12151c; --panel: #1a2029; --panel2: #202836; --accent: #2dd4bf; --text: #e8ecf4; --muted: #8b94a7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding: 28px 24px 8px; max-width: 1080px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: 0.3px; }
+  header h1 .duck { color: var(--accent); }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  nav { max-width: 1080px; margin: 18px auto 0; padding: 0 24px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { background: var(--panel); color: var(--muted); border: 1px solid #2a3342; border-radius: 999px; padding: 8px 18px; font-size: 14px; cursor: pointer; }
+  nav button.active { background: var(--panel2); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .tagline { max-width: 1080px; margin: 10px auto 0; padding: 0 24px; color: var(--muted); font-size: 13px; }
+  main { max-width: 1080px; margin: 18px auto 48px; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 14px; }
+  a.card { display: block; background: var(--panel); border: 1px solid #2a3342; border-radius: 16px; padding: 12px; text-decoration: none; color: var(--text); position: relative; transition: transform 0.12s ease, border-color 0.12s ease; }
+  a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  a.card img { width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: contain; }
+  .card .name { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; text-align: center; }
+  .card .tags { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lottie-box { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: var(--panel2); border-radius: 12px; }
+  .lottie-box svg { width: 55%; height: 55%; animation: throb 1.6s ease-in-out infinite; }
+  @keyframes throb { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.14); } 40% { transform: scale(1); } 60% { transform: scale(1.08); } }
+  .badge { position: absolute; top: 10px; right: 10px; background: rgba(45, 212, 191, 0.14); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; padding: 3px 8px; }
+  .json-link { display: block; margin-top: 4px; font-size: 11px; color: var(--accent); text-align: center; }
+  .empty { grid-column: 1 / -1; color: var(--muted); padding: 40px 0; text-align: center; }
+  footer { max-width: 1080px; margin: 0 auto 32px; padding: 0 24px; color: #56607a; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="duck">&#129414;</span> QuackSecure Stickers</h1>
+  <p>Three packs that ship with the app. Click any card to open the full-size asset in a new tab.</p>
+</header>
+<nav id="tabs" aria-label="Sticker packs"></nav>
+<p class="tagline" id="tagline"></p>
+<main id="grid"></main>
+<footer>Offline preview &mdash; Lottie animations play in-app; the .json links open the raw source.</footer>
+<script src="preview-data.js"></script>
+<script>
+(function () {
+  var data = window.QUACK_STICKERS;
+  var tabs = document.getElementById("tabs");
+  var grid = document.getElementById("grid");
+  var tagline = document.getElementById("tagline");
+  if (!data || !data.packs) {
+    grid.innerHTML = '<p class="empty">preview-data.js not found &mdash; run <code>node scripts/build-data.mjs</code> first.</p>';
+    return;
+  }
+  var active = data.packs[0].id;
+  var HEART = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 88 C20 66 8 46 14 30 C19 17 36 13 46 24 L50 29 L54 24 C64 13 81 17 86 30 C92 46 80 66 50 88 Z" fill="#ff6b81" stroke="#2d2d3a" stroke-width="5"/></svg>';
+
+  function renderTabs() {
+    tabs.innerHTML = "";
+    data.packs.forEach(function (pack) {
+      var b = document.createElement("button");
+      b.textContent = pack.name;
+      if (pack.id === active) b.className = "active";
+      b.addEventListener("click", function () { active = pack.id; renderTabs(); renderGrid(); });
+      tabs.appendChild(b);
+    });
+    var cur = data.packs.filter(function (p) { return p.id === active; })[0];
+    tagline.textContent = cur ? cur.name + " \u2014 " + cur.tagline : "";
+  }
+
+  function renderGrid() {
+    grid.innerHTML = "";
+    var pack = data.packs.filter(function (p) { return p.id === active; })[0];
+    if (!pack || !pack.stickers.length) {
+      grid.innerHTML = '<p class="empty">No stickers in this pack.</p>';
+      return;
+    }
+    pack.stickers.forEach(function (st) {
+      var a = document.createElement("a");
+      a.className = "card";
+      a.href = st.file;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = st.file;
+      var inner = "";
+      if (st.type === "lottie") {
+        inner += '<span class="badge">ANIMATED</span>';
+        inner += '<span class="lottie-box">' + HEART + "</span>";
+        inner += '<span class="json-link">open .json &rarr;</span>';
+      } else {
+        inner += '<img src="' + st.file + '" alt="' + st.id + '" loading="lazy">';
+      }
+      inner += '<span class="name">' + st.id + "</span>";
+      inner += '<span class="tags">' + (st.tags || []).join(" \u00b7 ") + "</span>";
+      a.innerHTML = inner;
+      grid.appendChild(a);
+    });
+  }
+  renderTabs();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

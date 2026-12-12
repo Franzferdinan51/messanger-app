@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "cute",
+      "name": "Cute Critters",
+      "tagline": "Tiny friends, big feelings.",
+      "theme": {
+        "bg": "#2b2144",
+        "accent": "#ffb3c6"
+      },
+      "stickers": [
+        {
+          "id": "duck-wave",
+          "file": "packs/cute/duck-wave.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "duck",
+            "wave",
+            "hello",
+            "hi",
+            "mascot"
+          ]
+        },
+        {
+          "id": "cat-heart",
+          "file": "packs/cute/cat-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "cat",
+            "heart",
+            "love",
+            "throw"
+          ]
+        },
+        {
+          "id": "bunny-sleep",
+          "file": "packs/cute/bunny-sleep.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "bunny",
+            "sleep",
+            "zzz",
+            "sleepy",
+            "night"
+          ]
+        },
+        {
+          "id": "frog-party",
+          "file": "packs/cute/frog-party.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "frog",
+            "party",
+            "hat",
+            "celebrate"
+          ]
+        },
+        {
+          "id": "boba-heart",
+          "file": "packs/cute/boba-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "boba",
+            "bubble tea",
+            "heart",
+            "drink"
+          ]
+        },
+        {
+          "id": "ghost-hug",
+          "file": "packs/cute/ghost-hug.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "ghost",
+            "hug",
+            "spooky",
+            "cute"
+          ]
+        },
+        {
+          "id": "star-dance",
+          "file": "packs/cute/star-dance.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "star",
+            "dance",
+            "sparkle",
+            "party"
+          ]
+        },
+        {
+          "id": "avo-coffee",
+          "file": "packs/cute/avo-coffee.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "avocado",
+            "coffee",
+            "sip",
+            "morning"
+          ]
+        },
+        {
+          "id": "cloud-laugh",
+          "file": "packs/cute/cloud-laugh.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "cloud",
+            "laugh",
+            "cry",
+            "tears",
+            "funny"
+          ]
+        },
+        {
+          "id": "whale-sparkle",
+          "file": "packs/cute/whale-sparkle.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "whale",
+            "ocean",
+            "sparkle",
+            "magic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flirty",
+      "name": "Flirty Feelings",
+      "tagline": "Cheesy, but cute.",
+      "theme": {
+        "bg": "#33172b",
+        "accent": "#ff6b81"
+      },
+      "stickers": [
+        {
+          "id": "kiss-blow",
+          "file": "packs/flirty/kiss-blow.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "kiss",
+            "blow",
+            "love",
+            "flirt"
+          ]
+        },
+        {
+          "id": "kiss-mark",
+          "file": "packs/flirty/kiss-mark.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "kiss",
+            "lips",
+            "mark",
+            "love"
+          ]
+        },
+        {
+          "id": "arrow-heart",
+          "file": "packs/flirty/arrow-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "arrow",
+            "heart",
+            "cupid",
+            "love"
+          ]
+        },
+        {
+          "id": "rose-teeth",
+          "file": "packs/flirty/rose-teeth.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "rose",
+            "teeth",
+            "bite",
+            "romance"
+          ]
+        },
+        {
+          "id": "cat-hearteyes",
+          "file": "packs/flirty/cat-hearteyes.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "cat",
+            "heart eyes",
+            "love",
+            "adore"
+          ]
+        },
+        {
+          "id": "blushing-heart",
+          "file": "packs/flirty/blushing-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "heart",
+            "blush",
+            "shy",
+            "love"
+          ]
+        },
+        {
+          "id": "two-hearts",
+          "file": "packs/flirty/two-hearts.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "hearts",
+            "couple",
+            "float",
+            "love"
+          ]
+        },
+        {
+          "id": "moon-stars",
+          "file": "packs/flirty/moon-stars.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "moon",
+            "stars",
+            "night",
+            "goodnight"
+          ]
+        },
+        {
+          "id": "phone-heart",
+          "file": "packs/flirty/phone-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "phone",
+            "heart",
+            "text",
+            "miss you"
+          ]
+        },
+        {
+          "id": "fire-heart",
+          "file": "packs/flirty/fire-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "fire",
+            "heart",
+            "hot",
+            "flame"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animated",
+      "name": "Animated Moments",
+      "tagline": "Motion for the big feelings.",
+      "theme": {
+        "bg": "#12151c",
+        "accent": "#2dd4bf"
+      },
+      "stickers": [
+        {
+          "id": "heart-pulse",
+          "file": "packs/animated/heart-pulse.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "heart",
+            "pulse",
+            "love",
+            "animated"
+          ]
+        },
+        {
+          "id": "confetti-burst",
+          "file": "packs/animated/confetti-burst.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "confetti",
+            "burst",
+            "party",
+            "celebrate"
+          ]
+        },
+        {
+          "id": "sparkle-twinkle",
+          "file": "packs/animated/sparkle-twinkle.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "sparkle",
+            "twinkle",
+            "shine"
+          ]
+        },
+        {
+          "id": "floating-hearts",
+          "file": "packs/animated/floating-hearts.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "hearts",
+            "float",
+            "love"
+          ]
+        },
+        {
+          "id": "bouncing-blob",
+          "file": "packs/animated/bouncing-blob.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "blob",
+            "bounce",
+            "fun"
+          ]
+        },
+        {
+          "id": "wave-arc",
+          "file": "packs/animated/wave-arc.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "wave",
+            "arc",
+            "motion"
+          ]
+        },
+        {
+          "id": "disco-spin",
+          "file": "packs/animated/disco-spin.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "disco",
+            "spin",
+            "party"
+          ]
+        },
+        {
+          "id": "rainbow-shimmer",
+          "file": "packs/animated/rainbow-shimmer.json",
+          "type": "lottie",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "rainbow",
+            "shimmer",
+            "color"
+          ]
+        },
+        {
+          "id": "animated-heart",
+          "file": "packs/animated/animated-heart.svg",
+          "type": "svg",
+          "w": 512,
+          "h": 512,
+          "tags": [
+            "heart",
+            "fallback",
+            "smil"
+          ]
+        }
+      ]
+    }
+  ]
+}

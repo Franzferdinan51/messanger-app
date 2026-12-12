@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <g transform="translate(256 256)">
+    <circle r="150" fill="#ff8fab" opacity="0.25">
+      <animate attributeName="opacity" values="0.25;0.06;0.25" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="150;172;150" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1;1.16;1;1.09;1" keyTimes="0;0.2;0.4;0.6;1" dur="1.8s" repeatCount="indefinite"/>
+      <path transform="scale(2.6)" d="M 0 -22 C -10 -38 -34 -44 -46 -30 C -58 -16 -52 2 -38 14 L 0 44 L 38 14 C 52 2 58 -16 46 -30 C 34 -44 10 -38 0 -22 Z" fill="#ff6b81" stroke="#2d2d3a" stroke-width="5.4" stroke-linejoin="round"/>
+    </g>
+    <circle cx="-52" cy="-58" r="10" fill="#ffffff" opacity="0.85">
+      <animate attributeName="opacity" values="0.85;0.2;0.85" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

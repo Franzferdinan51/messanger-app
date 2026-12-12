@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <g stroke="#2d2d3a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="146" y="86" width="220" height="360" rx="40" fill="#d6c8ff"/>
+    <rect x="176" y="140" width="160" height="220" rx="18" fill="#232a3d" stroke-width="10"/>
+    <path d="M 226 114 L 286 114" fill="none" stroke-width="12"/>
+    <circle cx="256" cy="412" r="14" fill="#ffffff" stroke-width="10"/>
+    <g transform="translate(256 196)" stroke-width="12">
+      <path d="M 0 30 C -10 14 -34 8 -46 22 C -58 36 -52 54 -38 66 L 0 96 L 38 66 C 52 54 58 36 46 22 C 34 8 10 14 0 30 Z" fill="#ff8fab"/>
+    </g>
+    <circle cx="368" cy="96" r="26" fill="#ff6b81"/>
+    <g transform="translate(432 150) scale(0.7)" stroke-width="16">
+      <path d="M 0 30 C -10 14 -34 8 -46 22 C -58 36 -52 54 -38 66 L 0 96 L 38 66 C 52 54 58 36 46 22 C 34 8 10 14 0 30 Z" fill="#ff6b81"/>
+    </g>
+    <g transform="translate(86 120) scale(0.55)" stroke-width="18">
+      <path d="M 0 30 C -10 14 -34 8 -46 22 C -58 36 -52 54 -38 66 L 0 96 L 38 66 C 52 54 58 36 46 22 C 34 8 10 14 0 30 Z" fill="#ff8fab"/>
+    </g>
+  </g>
+  <path d="M 428 372 L 433 384 L 445 389 L 433 394 L 428 406 L 423 394 L 411 389 L 423 384 Z" fill="#ffe9a8"/>
+</svg>
