@@ -1,0 +1,79 @@
+{
+  "avatars": [
+    {
+      "file": "dbbea09a120d3960.svg",
+      "ik": "dbbea09a120d396074102fb7ea96d93573969bad61b794bb9218135380c9f54f",
+      "params": {
+        "accessory": "glasses",
+        "bg": "dots",
+        "blush": false,
+        "face": "wink",
+        "hue": 300
+      },
+      "sha256": "f408d74618f2a2c7fe959ad785f7abf6da8a0bfa3567e51dce00be3a58eb7826"
+    },
+    {
+      "file": "a0cd54d35c062f4b.svg",
+      "ik": "a0cd54d35c062f4b4125ef42a40e05e541af4440ef7c863fa134ef839dd52ad3",
+      "params": {
+        "accessory": "headphones",
+        "bg": "rays",
+        "blush": false,
+        "face": "happy",
+        "hue": 354
+      },
+      "sha256": "b9ca2de2d0426aa9af171489e80beff47a019862ac2549011ba1185b15e72b98"
+    },
+    {
+      "file": "b8157a644d69cc48.svg",
+      "ik": "b8157a644d69cc487c41fe2762343743b691116083ddcf3f113d9db59e5bf522",
+      "params": {
+        "accessory": "halo",
+        "bg": "gradient",
+        "blush": true,
+        "face": "happy",
+        "hue": 170
+      },
+      "sha256": "6e8369109d0b36b6fc7685be2f5837ea52189c31fb41f83fc202f385a8fe3ff7"
+    },
+    {
+      "file": "e2a00deb5654610e.svg",
+      "ik": "e2a00deb5654610eb129a26ce7bc4110e919609b7bc80a4037ba78195713646f",
+      "params": {
+        "accessory": "glasses",
+        "bg": "solid",
+        "blush": true,
+        "face": "starry",
+        "hue": 146
+      },
+      "sha256": "55eaac14e5844ff822c2994b50ec022f804bc3570f966863009aec1ae4ba0df4"
+    },
+    {
+      "file": "e3390f1aad3b8d35.svg",
+      "ik": "e3390f1aad3b8d35fc9898d492b9a2f4fe369594cb2139b9f66366e102779ab2",
+      "params": {
+        "accessory": "glasses",
+        "bg": "rays",
+        "blush": true,
+        "face": "calm",
+        "hue": 19
+      },
+      "sha256": "1b638c762433e04bcf80c9c20bedef09ddeb317170bafdfa9b0b6ddf9cabcd92"
+    },
+    {
+      "file": "a91fafc0f0fecf38.svg",
+      "ik": "a91fafc0f0fecf385b830ee86cbe641eacaf6f349788293926ecd0f420f9ab96",
+      "params": {
+        "accessory": "crown",
+        "bg": "dots",
+        "blush": true,
+        "face": "starry",
+        "hue": 283
+      },
+      "sha256": "b1a684e908a2c020eee58de662db76b814e44269c182deae389d3cbbb3c31622"
+    }
+  ],
+  "count": 6,
+  "generated": 1797047888437,
+  "v": 1
+}

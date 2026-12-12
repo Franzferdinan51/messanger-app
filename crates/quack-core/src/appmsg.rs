@@ -41,6 +41,9 @@ pub struct AppMessage {
     pub ttl: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub pin: Option<bool>,
+    /// QuackMesh A2A payload (spec/AGENT-MESH.md section 5); opaque to the core.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mesh: Option<serde_json::Value>,
 }
 
 impl AppMessage {
@@ -55,6 +58,7 @@ impl AppMessage {
             edit_of: None,
             ttl: None,
             pin: None,
+            mesh: None,
         }
     }
 
@@ -76,7 +80,7 @@ mod tests {
             t: Some("hello \u{1f986}".to_string()),
             ts: 1733960000000,
             id: "vec-msg-1".to_string(),
-            sticker: None, reply: None, react: None, edit_of: None, ttl: None, pin: None,
+            sticker: None, reply: None, react: None, edit_of: None, ttl: None, pin: None, mesh: None,
         };
         assert_eq!(
             String::from_utf8(m.to_json().unwrap()).unwrap(),

@@ -422,6 +422,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "quack-agent"
+version = "0.1.0"
+dependencies = [
+ "quack-core",
+ "rand",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+]
+
+[[package]]
 name = "quack-core"
 version = "0.1.0"
 dependencies = [
