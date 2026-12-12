@@ -39,7 +39,8 @@ Every wire message is one envelope:
 | len     | 4     | u32 BE, payload byte count |
 | payload | len   | see below |
 
-Header (first 81 bytes: ver||suite||typ||ik_s||ik_r) is the **AAD** for all AEAD types.
+The first 67 bytes (ver||suite||typ||ik_s||ik_r) are the **AAD** for all AEAD types;
+the full pre-payload header including the 4-byte length field is 71 bytes.
 
 | typ | Name  | Payload |
 |-----|-------|---------|
@@ -77,7 +78,7 @@ Message i on a direction's chain (i starts at 0, incremented per sent message):
     nonce_i   = BE64(i) || 00 00 00 00                        // 12 bytes
     chain_{i+1} = HKDF(chain_i, chain_i, "QUACK-V1-CHAIN" || BE64(i), 32)
 
-AEAD seal/open uses (msg_key_i, nonce_i) with AAD = 81-byte header.
+AEAD seal/open uses (msg_key_i, nonce_i) with AAD = the 67-byte header (ver||suite||typ||ik_s||ik_r).
 The nonce is fully determined by the counter; never reuse (chain, i).
 
 **Replay protection**: per (peer, direction) keep a 64-message sliding window of

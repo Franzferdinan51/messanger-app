@@ -23,6 +23,9 @@ client-c/tests/test_vectors
 .idea/
 .vscode/
 
+# Built binaries
+clients/fridge/fridgepad
+
 # Local state
 *.local
 .env
