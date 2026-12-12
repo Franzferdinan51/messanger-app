@@ -165,6 +165,58 @@ impl Identity {
             }
         }
     }
+
+    /// Export the raw private scalar for persistence (X25519 suite only).
+    pub fn secret_x25519(&self) -> Option<[u8; 32]> {
+        match self {
+            Identity::X25519(sk, _) => Some(sk.to_bytes()),
+            Identity::P256(_, _, _) => None,
+        }
+    }
+
+    /// Export the raw private scalar for persistence (P-256 suite only).
+    pub fn secret_p256(&self) -> Option<[u8; 32]> {
+        match self {
+            Identity::X25519(_, _) => None,
+            Identity::P256(sk, _, _) => {
+                let g = sk.to_bytes();
+                let mut out = [0u8; 32];
+                out.copy_from_slice(&g);
+                Some(out)
+            }
+        }
+    }
+
+    /// Rebuild an identity from persisted material, verifying the wire key
+    /// matches the secret. The y coordinate is required for P-256 (full
+    /// point rebuild); pass None for X25519.
+    pub fn import(
+        suite: u8,
+        secret: &[u8; 32],
+        wire: &[u8; 32],
+        y: Option<&[u8; 32]>,
+    ) -> Result<Identity> {
+        match suite {
+            SUITE_X25519 => {
+                let id = Identity::from_x25519_secret(*secret);
+                if id.wire_public() != *wire {
+                    return Err(QuackError::Key("x25519 import: wire mismatch".into()));
+                }
+                Ok(id)
+            }
+            SUITE_P256 => {
+                let y = y.ok_or_else(|| QuackError::Key("p256 import: missing y".into()))?;
+                let sk = p256_secret(secret)?;
+                let ep = sk.public_key().to_encoded_point(false);
+                let x: [u8; 32] = (*ep.x().ok_or_else(|| QuackError::Key("missing x".into()))?).into();
+                if x != *wire {
+                    return Err(QuackError::Key("p256 import: wire mismatch".into()));
+                }
+                Ok(Identity::P256(sk, x, *y))
+            }
+            s => Err(QuackError::Suite(s)),
+        }
+    }
 }
 
 /// Safety-number seed: SHA-256(ik_s || ik_r), first 16 bytes (spec 6.4:

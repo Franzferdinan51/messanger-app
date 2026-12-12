@@ -368,3 +368,148 @@ impl Session {
         crate::keys::fingerprint_seed(&ik_self, &ik_peer)
     }
 }
+
+// ---------------------------------------------------------------------------
+// Persistence (spec/AGENT-MESH.md section 7): serializable session state so
+// CLI/daemon clients can keep E2EE state across process runs. State files
+// contain private material — callers MUST store them with 0600 permissions.
+// ---------------------------------------------------------------------------
+
+use serde::{Deserialize, Serialize};
+
+/// Serializable ratchet chain state.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChainState {
+    pub base: String,
+    pub send_counter: u64,
+    pub highest_seen: Option<u64>,
+    pub window_bits: u64,
+}
+
+/// Serializable WireSpec v1 session state. "v" is the state-format version.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SessionState {
+    pub v: u32,
+    pub suite: u8,
+    /// hex private scalar (suite-specific)
+    pub secret: String,
+    /// hex wire identity public key
+    pub wire: String,
+    /// hex y coordinate (P-256 only)
+    pub y: Option<String>,
+    pub peer_wire: String,
+    /// hex peer full public material for ECDH
+    pub peer_full: String,
+    /// 0 = Initiator, 1 = Responder
+    pub role: u8,
+    pub root: String,
+    pub send_chain: ChainState,
+    pub recv_chain: ChainState,
+    pub established: bool,
+    pub recv_counter: u64,
+    /// hex ephemeral private key while a REKEY is in flight
+    pub pending_rekey_priv: Option<String>,
+}
+
+fn hex32(s: &str) -> Result<[u8; 32]> {
+    let v = crate::hexmod::decode(s).map_err(QuackError::Hex)?;
+    if v.len() != 32 {
+        return Err(QuackError::Hex("expected 32 bytes".into()));
+    }
+    let mut a = [0u8; 32];
+    a.copy_from_slice(&v);
+    Ok(a)
+}
+
+fn chain_to_state(c: &Chain) -> ChainState {
+    ChainState {
+        base: crate::hexmod::encode(&c.base),
+        send_counter: c.send_counter,
+        highest_seen: c.highest_seen,
+        window_bits: c.window_bits,
+    }
+}
+
+fn chain_from_state(c: &ChainState) -> Result<Chain> {
+    Ok(Chain {
+        base: hex32(&c.base)?,
+        send_counter: c.send_counter,
+        highest_seen: c.highest_seen,
+        window_bits: c.window_bits,
+    })
+}
+
+impl Session {
+    /// Serialize the full session state, including private material.
+    pub fn to_state(&self) -> Result<SessionState> {
+        let (secret, y) = match &self.identity {
+            Identity::X25519(sk, _) => (crate::hexmod::encode(&sk.to_bytes()), None),
+            Identity::P256(sk, _, y) => {
+                let g = sk.to_bytes();
+                let mut s = [0u8; 32];
+                s.copy_from_slice(&g);
+                (crate::hexmod::encode(&s), Some(crate::hexmod::encode(y)))
+            }
+        };
+        Ok(SessionState {
+            v: 1,
+            suite: self.identity.suite(),
+            secret,
+            wire: crate::hexmod::encode(&self.identity.wire_public()),
+            y,
+            peer_wire: crate::hexmod::encode(&self.peer_wire),
+            peer_full: crate::hexmod::encode(&self.peer_full),
+            role: match self.role {
+                Role::Initiator => 0,
+                Role::Responder => 1,
+            },
+            root: crate::hexmod::encode(&self.root),
+            send_chain: chain_to_state(&self.send_chain),
+            recv_chain: chain_to_state(&self.recv_chain),
+            established: self.established,
+            recv_counter: self.recv_counter,
+            pending_rekey_priv: self
+                .pending_rekey_priv
+                .as_ref()
+                .map(|v| crate::hexmod::encode(v)),
+        })
+    }
+
+    /// Rebuild a live session from persisted state, verifying identity material.
+    pub fn from_state(st: SessionState) -> Result<Session> {
+        if st.v != 1 {
+            return Err(QuackError::Key(format!("unsupported session state v{}", st.v)));
+        }
+        let y_arr: Option<[u8; 32]> = match &st.y {
+            Some(s) => Some(hex32(s)?),
+            None => None,
+        };
+        let identity = Identity::import(
+            st.suite,
+            &hex32(&st.secret)?,
+            &hex32(&st.wire)?,
+            y_arr.as_ref(),
+        )?;
+        let role = match st.role {
+            0 => Role::Initiator,
+            1 => Role::Responder,
+            r => return Err(QuackError::Key(format!("bad role byte {}", r))),
+        };
+        let pending = match &st.pending_rekey_priv {
+            Some(s) => Some(crate::hexmod::decode(s).map_err(QuackError::Hex)?),
+            None => None,
+        };
+        Ok(Session {
+            identity,
+            peer_wire: hex32(&st.peer_wire)?,
+            peer_full: crate::hexmod::decode(&st.peer_full).map_err(QuackError::Hex)?,
+            role,
+            root: hex32(&st.root)?,
+            send_chain: chain_from_state(&st.send_chain)?,
+            recv_chain: chain_from_state(&st.recv_chain)?,
+            established: st.established,
+            recv_counter: st.recv_counter,
+            pending_rekey_priv: pending,
+        })
+    }
+}
