@@ -72,6 +72,10 @@ pub struct Bond {
     pub state: BondState,
     pub created: u64,
     pub updated: u64,
+    /// True when this agent initiated the bond (outgoing offer). Default false
+    /// so registries written before this field existed stay loadable.
+    #[serde(default)]
+    pub mine: bool,
 }
 
 impl Bond {
@@ -84,6 +88,7 @@ impl Bond {
             state: BondState::Offered,
             created: t,
             updated: t,
+            mine: false,
         }
     }
 

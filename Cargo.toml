@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/quack-core", "crates/quack-agent"]
+members = ["crates/quack-core", "crates/quack-agent", "crates/quack-web"]
 resolver = "2"
 
 [workspace.package]

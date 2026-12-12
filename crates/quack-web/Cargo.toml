@@ -1,0 +1,12 @@
+[package]
+name = "quack-web"
+description = "QuackMesh web console: Telegram-flavored UI over the local QuackMesh mailbox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+quack-core = { path = "../quack-core" }
+quack-agent = { path = "../quack-agent" }
+serde_json = "1"
+rand = "0.8"

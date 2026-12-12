@@ -430,7 +430,8 @@ fn cmd_bond(args: &[String], sub: Option<&str>) -> R<()> {
             let perms_raw = arg_val(args, "--perms").unwrap_or_else(|| "chat".into());
             let perms = Perm::parse_list(&perms_raw).ok_or_else(|| mesh_err("perms: use chat,task,council,presence"))?;
             let bond_id = quack_agent::random_id(&mut OsRng);
-            let b = Bond::new_offer(&bond_id, &peer, perms.clone());
+            let mut b = Bond::new_offer(&bond_id, &peer, perms.clone());
+            b.mine = true;
             registry.upsert_bond(b);
             let full = peer_full_of(args, &peer)?;
             let drop = drop_dir(args, &dir.root);
