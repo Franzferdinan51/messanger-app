@@ -1,0 +1,101 @@
+{
+  "spec": "QUACK WireSpec v1",
+  "generated_by": "scripts/gen-vectors.mjs (OpenSSL via Node v22.23.4)",
+  "sha256": {
+    "empty": {
+      "in": "",
+      "out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "abc": {
+      "in": "abc",
+      "out": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+  },
+  "hkdf_sha256_rfc5869_tc1": {
+    "ikm": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "salt": "000102030405060708090a0b0c",
+    "info": "f0f1f2f3f4f5f6f7f8f9",
+    "len": 42,
+    "okm": "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"
+  },
+  "chacha20poly1305_rfc7539_2_8_2": {
+    "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "nonce": "070000004041424344454647",
+    "aad": "50515253c0c1c2c3c4c5c6c7",
+    "plaintext": "Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.",
+    "sealed_hex": "d31a8d34648e60db7b86afbc53ef7ec2a4aded51296e08fea9e2b5a736ee62d63dbea45e8ca9671282fafb69da92728b1a71de0a9e060b2905d6a5b67ecd3b3692ddbd7f2d778b8c9803aee328091b58fab324e4fad675945585808b4831d7bc3ff4def08e4b7a9de576d26586cec64b61161ae10b594f09e26a7e902ecbd0600691"
+  },
+  "x25519": {
+    "alice_ikm": "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a",
+    "alice_pub": "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+    "bob_ikm": "bda74ee943b9c1be4e18442c45c78cfe2f3b73a97c655655823c86b006e4f849",
+    "bob_pub": "dc9c56ef0bb0cb5fb436b17b6933908fe708ac2acacb069ffc7ac87e870f3e71",
+    "shared_ab": "cf58ef5e108baf99ae326673b98a889c6e166da4776d3710708293de8ff44e08"
+  },
+  "quack_session_suite1": {
+    "ik_priv_a": "17762ecf574235d5a9042270bfc1beab367faad7d9df5bb2ab6ead0456a7fac9",
+    "ik_pub_a": "9a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2d",
+    "ik_priv_b": "90fcefafa214de7c1f8d5c3c64ce6c031d8961d2cd0a1143a4f166543e6f54dc",
+    "ik_pub_b": "a9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e161",
+    "eph_priv_a": "c407ed191e33de6c1117ad112bb4110a662e377bd3060c5cef5a07d2f7361ccb",
+    "eph_pub_a": "8efb6b2a489cad44e4f60954fcbe6fcb1ecacc46b56f5f457de487154ff5c509",
+    "eph_priv_b": "e00a6cb40595dab5b4f28a264ca0610840be7dba25b3b9374e35b336301ff5b5",
+    "eph_pub_b": "e7a2fe28e7925254ba48b5632988ee5bed4ead5ff84699b807e2f84986952676",
+    "salt_init": "ff3f3b7016af949a419131f3c67572abce4c607959449d138135ee9b8fd01f10",
+    "salt_rekey": "64dc3c43cc83391117a1803b16e963cd4569405f13655473d789ca16b13dd718",
+    "ikm_init": "3bc559e3d951a0543472ba1f14fedbf37498f07078d094dc2fe443e2800c030f",
+    "root": "ace7b51fd314fac0e58eb3a99426a69f8cd68d15ce5f496c655a3c376dfbb46a",
+    "chain_a2b_0": "a0742a8ba23c7807f60ee4b04d510fe5a8adee8b1c2051b8e7cd7f94d98c52f1",
+    "chain_b2a_0": "e8d28d3d611965f9a6086739dfd2754ba9c430530804c36c34fff5e47c3d4749",
+    "chain_a2b_1": "d96e927360eeb68c9f9a9740ce9d1c8c9d2a29e1fc7f334ec635bae94cc2c60b",
+    "chain_a2b_2": "8cabbe668df866b8e10714d3530d92a1668f6f4fc72f80da2caa7fddf18e6500",
+    "msg_key_a0": "23e9cf759a622fa70582eae169735879349dcc8c749292619d2cb3099fff72ef",
+    "msg_key_a1": "bbed05bd9cc73cf115dbc5e7fc0fea9bb98fc5cab50f7fce9eaacd8057429f99",
+    "msg_key_a2": "53a7bfd8bd5650d9d12a28c74d818e436a631150ac3cafd8113b421e01ddf05f",
+    "msg_key_b0": "a650556932496fea1640d8eef9b2164cf333d5eae2a50d13e52ad5d2602dcaa0",
+    "nonce_0": "000000000000000000000000",
+    "nonce_1": "000000000000000100000000",
+    "nonce_2": "000000000000000200000000",
+    "rekey": {
+      "eph_priv_a2": "c8c230e985e6db5eb6872b5d393d5a7722746266ded5b7895c34cfed486ab6cf",
+      "eph_pub_a2": "e911f0240d93ceef97349b84e98e5a4883a28cb87a201693236dc8d40149c942",
+      "eph_priv_b2": "26d2b20bde97312634a6f7405a3aa1b7561b5065bf059eed495b505c4069b7da",
+      "eph_pub_b2": "d42ffe07a7dddddef2f302c6a24260fffcd3f6389d447a40c4c029b70902590c",
+      "ikm_rekey": "6d06ab8606178e15fee6ee0585ebdc3702bd54f3ee8ebfacaa8d2883ccd17707",
+      "root2": "9bb30abc7d59b8964a76673a159224cc1caffd141b370648d3c949bd1caa0e5a",
+      "chain_a2b_new": "e687a6a5ebaa97cfb339cdd624f1da583acef134eb2ac31d7d33177dea3385f9",
+      "chain_b2a_new": "dd2b055c628a760ea32f75647d685ddbb4159810ed145f6c2c471fb34288941d"
+    }
+  },
+  "envelopes": {
+    "init_a_to_b": "0101019a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2da9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e161000000208efb6b2a489cad44e4f60954fcbe6fcb1ecacc46b56f5f457de487154ff5c509",
+    "app_msg0": "0101039a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2da9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e16100000046239502ebb975e85a7a8293292aba8ae3000d5496694b6aed28a85fca21ce1deae81e181e7b54115ffa7f60a4d381a0ec371036f22a24eee0e8ae062d01a98599c2b1b16909ba",
+    "app_msg0_plain": "{\"t\":\"hello 🦆\",\"ts\":1733960000000,\"id\":\"vec-msg-1\"}",
+    "app_msg1": "0101039a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2da9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e16100000042c618115bd69e0d2f88fa7c7a5433d1615f0356701565510861b50aee974b2d635a76f480bdba17a8f8ad9b9cffc98deec73de217cd8f9a9a019b89f1baafc715ffd7",
+    "app_msg1_plain": "{\"t\":\"second\",\"ts\":1733960001000,\"id\":\"vec-msg-2\"}",
+    "rekey_a_to_b": "0101029a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2da9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e16100000030694246eb641132c85991c02a0ed9fd8a8b7b05cb4c15540c7e32ff8b804496742eef62a2346b617ef268c2d90ba0ade2",
+    "ack_seq7": "0101049a7fdf3d23331855540baa7a7e357f8a5e1c0463e36aea46a51a2d49eef85b2da9887092a49c8b0dd41e318cade2d63d93758b9e9c3d70e6778ed6a6b340e16100000018f51ae44bafc9b94502a8f1e527aa1bfd82cc766fc36342b4"
+  },
+  "quack_session_suite2": {
+    "jwk_a": {
+      "kty": "EC",
+      "x": "TkeWl48HXI7PDhBkBsWTLqx2UPzh0KRAKhhcw4ID77o",
+      "y": "Gf5KoFXw5z0e3BbCrTv1GrjR4VOSbvHrv60NibkYE9U",
+      "crv": "P-256",
+      "d": "eWumnMhFtn6xBsaIGB66NlndZ21b_WyvQ74pKGe9e0o"
+    },
+    "jwk_b": {
+      "kty": "EC",
+      "x": "r7cmZwmFuRbtSeUo46Hn8_PD4ve8sTkCsOptXOuuHqk",
+      "y": "FKehSlbIbLYAPTpDPCWAO-SlZVCaXEtMoGmv8Eo24Rw",
+      "crv": "P-256",
+      "d": "uvRJSHXt6OnO2qcoCWM1uKvQ1Z4zyfuFwoTDSMsz-R4"
+    },
+    "ikm_shared": "8c7fe97647ba1d90c42c616d9a99eae2538b3c3e92db52bbac3e4a96c49b10fd",
+    "root": "0704820e9c0204ad5817ea66f720476304ecbdb38053b18b09b6375474f369a2",
+    "chain0": "aad3650fe08e761b2fcc0f8a69018be2fa7b577c861356dff70672e759b04b18",
+    "msg_key_0": "cf61881371bbece0cf5d9536d18abbefef7ea71348beb7fa7056e692656e8895",
+    "envelope_app": "0102034e4796978f075c8ecf0e106406c5932eac7650fce1d0a4402a185cc38203efbaafb726670985b916ed49e528e3a1e7f3f3c3e2f7bcb13902b0ea6d5cebae1ea90000004ce479c26f46af28be325c119c4abf79ead0620b4cd4ca5e57c0963d4e59386b9f42086b4864cf7f4224cb135a297f3c6c81ca5bd144f1b389edce8afa41b5c1569e5028cda32798d3ff1ecc22",
+    "envelope_plain": "{\"t\":\"p256 suite test\",\"ts\":1733960002000,\"id\":\"vec-p256-1\"}"
+  }
+}

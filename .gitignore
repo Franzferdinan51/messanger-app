@@ -1,0 +1,28 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# C
+*.o
+*.a
+*.so
+*.dylib
+build/
+client-c/quack
+client-c/tests/test_vectors
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local state
+*.local
+.env
